@@ -1,6 +1,6 @@
 # Roadmap
 
-Current state (v0.8.16): 4 color theme variants (dark, light, hc-black,
+Current state (v0.8.17): 4 color theme variants (dark, light, hc-black,
 hc-light) with semantic highlighting, bracket-pair colors, bracket-pair
 guide (vertical connector) colors, a themed generic editor widget chrome
 (Find/Replace, Rename Symbol, Parameter Hints), test explorer,
@@ -38,7 +38,9 @@ ANSI colors stay defined in every color theme, and a palette-drift guard
 asserting the coral/warm-gray colors stay present in every color theme, and
 a themed indent-guide color for the file Explorer and other tree views, a
 themed CodeLens text color, and a themed title-bar Command Center (the
-search/breadcrumb box shown in the title bar by default).
+search/breadcrumb box shown in the title bar by default), and a themed
+sticky scroll bar (the pinned function/class scope lines at the top of the
+editor, enabled by default).
 
 This file is read and updated by the automated release process (see
 `.github/workflows` and the `clay-terminal-auto-release` cloud routine).
@@ -116,6 +118,29 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.17
+- Added `editorStickyScroll.background`, `editorStickyScroll.border`,
+  `editorStickyScroll.shadow`, and `editorStickyScrollHover.background` to
+  all 4 color theme variants — sticky scroll (the pinned function/class/
+  block scope lines shown at the top of the editor, on by default since VS
+  Code 1.81) had no theme color at all, falling back to VS Code's generic
+  defaults on a surface visible on essentially every working day in any
+  file with nested scopes. Reused each theme's existing `editor.background`
+  for the pinned lines' own background (the same reuse pattern already
+  used for `breadcrumb.background` in v0.8.7, since both are bars pinned to
+  the top of the editor rather than floating widgets), existing
+  `editorGroupHeader.tabsBorder` for the separating border beneath the
+  pinned lines (same hex already reused for the quick-input section
+  separator in v0.8.6), existing `widget.shadow` for the shadow cast on
+  content scrolling underneath, and existing `list.hoverBackground` for the
+  hovered-line fill — no new hex values introduced. Grounded find for this
+  cycle: the active roadmap sections were all either tagged (needs
+  go-ahead) or required a human (the icon-theme screenshot), so the theme
+  JSON was checked against VS Code's full color-theme key set again, same
+  as the v0.7.12-v0.8.16 cycles — a grep for `stickyscroll`
+  (case-insensitive) across all 4 theme JSON files found zero matches,
+  confirming a real, previously untouched gap.
 
 ### v0.8.16
 - Added `commandCenter.foreground`, `.activeForeground`, `.background`,

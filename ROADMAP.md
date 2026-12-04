@@ -1,6 +1,6 @@
 # Roadmap
 
-Current state (v0.8.17): 4 color theme variants (dark, light, hc-black,
+Current state (v0.8.18): 4 color theme variants (dark, light, hc-black,
 hc-light) with semantic highlighting, bracket-pair colors, bracket-pair
 guide (vertical connector) colors, a themed generic editor widget chrome
 (Find/Replace, Rename Symbol, Parameter Hints), test explorer,
@@ -38,9 +38,11 @@ ANSI colors stay defined in every color theme, and a palette-drift guard
 asserting the coral/warm-gray colors stay present in every color theme, and
 a themed indent-guide color for the file Explorer and other tree views, a
 themed CodeLens text color, and a themed title-bar Command Center (the
-search/breadcrumb box shown in the title bar by default), and a themed
+search/breadcrumb box shown in the title bar by default), a themed
 sticky scroll bar (the pinned function/class scope lines at the top of the
-editor, enabled by default).
+editor, enabled by default), and themed keybinding chips (the key-cap labels
+shown in the Keyboard Shortcuts editor, the Command Palette, and hover
+tooltips).
 
 This file is read and updated by the automated release process (see
 `.github/workflows` and the `clay-terminal-auto-release` cloud routine).
@@ -118,6 +120,32 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.18
+- Added `keybindingLabel.background`, `.foreground`, `.border`, and
+  `.bottomBorder` to all 4 color theme variants — the key-cap chip styling
+  used by the Keyboard Shortcuts editor's Keybinding column, the Command
+  Palette's shortcut hints next to each command, and hover tooltips that
+  render `<kbd>`-style keybindings had no theme color at all, falling back
+  to VS Code's generic defaults on a surface shown next to essentially
+  every command in the Command Palette. Reused each theme's existing
+  `editorLineNumber.foreground` hex plus a `33` alpha (the same translucent-
+  chip convention already used for `editorInlayHint.background` and
+  `editorBracketPairGuide.background1-6`) for the chip's own background,
+  existing top-level `foreground` for its text, existing `dropdown.border`
+  (identical to `editorWidget.border` in every variant) for the chip's
+  border, and existing `panel.border` for the bottom edge that gives the
+  chip its slight 3D key-cap depth — no new hex values introduced. In both
+  high-contrast variants `panel.border` and `dropdown.border` already share
+  the same hex, so the border and bottom-border collapse to one flat color
+  there, consistent with how those two variants already reuse a single
+  border color across most other widgets. Grounded find for this cycle:
+  the active roadmap sections were all either tagged (needs go-ahead) or
+  required a human (the icon-theme screenshot), so the theme JSON was
+  checked against VS Code's full color-theme key set again, same as the
+  v0.7.12-v0.8.17 cycles — a grep for `keybindingLabel` across all 4 theme
+  JSON files found zero matches, confirming a real, previously untouched
+  gap on a surface visible every time the Command Palette is opened.
 
 ### v0.8.17
 - Added `editorStickyScroll.background`, `editorStickyScroll.border`,

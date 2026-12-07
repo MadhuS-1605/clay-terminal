@@ -121,6 +121,35 @@ automation is needed.
 
 ## Shipped
 
+### v0.8.19
+- Added `list.highlightForeground` and `list.focusHighlightForeground` to
+  all 4 color theme variants — the fuzzy-match highlight color for list/tree
+  based views (the Explorer's filter-as-you-type, Search results, Open
+  Editors, Quick Open's result list, and the breadcrumb picker dropdown) had
+  no theme color at all, falling back to VS Code's generic blue (`#2AAAFF`
+  dark / `#0066BF` light) on a surface used every time a file is fuzzy-
+  filtered in the Explorer or opened via Quick Open — one of the most
+  frequent interactions in the editor, and one where the clashing blue stood
+  out against the rest of the coral/warm-gray palette. Reused each theme's
+  existing `button.background` coral hex for both keys — the same
+  full-opacity reuse pattern already used for `editorSuggestWidget.
+  highlightForeground`/`.focusHighlightForeground` in v0.8.2 and
+  `editorHoverWidget.highlightForeground` in v0.8.9, which theme the
+  equivalent matched-text highlight for the autocomplete widget and hover
+  tooltip respectively — no new hex values introduced. In both high-contrast
+  variants, `list.focusOutline` was already set to the same coral hex
+  (matching its `focusBorder` fallback, per the explicit-even-when-matching-
+  default convention used elsewhere in HC for accessibility auditing), so
+  these two new keys follow that same precedent there. Grounded find for
+  this cycle: the active roadmap sections were all either tagged (needs
+  go-ahead) or required a human (the icon-theme screenshot), so VS Code's
+  actual source (`listColors.ts`) was fetched to check the full `list.*`
+  color-key set and its default fallbacks, rather than just grepping the
+  theme JSON as in past cycles — confirming `list.highlightForeground`/
+  `.focusHighlightForeground` fall back to a generic blue with no relation
+  to this theme's palette, and that a grep for both keys across all 4 theme
+  JSON files found zero matches, a real, previously untouched gap.
+
 ### v0.8.18
 - Added `keybindingLabel.background`, `.foreground`, `.border`, and
   `.bottomBorder` to all 4 color theme variants — the key-cap chip styling

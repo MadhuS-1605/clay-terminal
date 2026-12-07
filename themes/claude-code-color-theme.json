@@ -84,6 +84,8 @@
     "menu.selectionForeground": "#e4e3dd",
     "list.hoverBackground": "#161615",
     "list.focusBackground": "#26261f",
+    "list.highlightForeground": "#d97757",
+    "list.focusHighlightForeground": "#d97757",
     "tree.indentGuidesStroke": "#2e2d27",
     "activityBar.background": "#0d0d0d",
     "activityBar.foreground": "#d97757",

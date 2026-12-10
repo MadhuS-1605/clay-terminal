@@ -121,6 +121,26 @@ automation is needed.
 
 ## Shipped
 
+### v0.8.20
+- Added `editorActionList.background`, `.foreground`, `.focusBackground`, and
+  `.focusForeground` to all 4 color theme variants — the Quick Fix/Code
+  Action dropdown list (shown by clicking the already-themed lightbulb icon,
+  or pressing `Ctrl+.`/`Cmd+.`) had no theme color for its own list chrome,
+  falling back to VS Code's generic defaults on a surface used every time a
+  code action or refactoring is picked. Reused each theme's existing
+  `editorWidget.background`/`.foreground` (added in v0.8.15) for the list's
+  own chrome and existing `list.activeSelectionBackground`/`.foreground` for
+  the focused action row — no new hex values introduced. Grounded find for
+  this cycle: the active roadmap sections were all either tagged (needs
+  go-ahead) or required a human (the icon-theme screenshot), so VS Code's
+  actual source (`listColors.ts`) was fetched to check the full color-key
+  set again, same as the v0.8.16/v0.8.19 cycles — `editorActionList.*` is a
+  real, documented VS Code color id distinct from the already-themed
+  `editorLightBulb`/`editorLightBulbAutoFix` (icon only, shipped in
+  v0.7.13) and `editorWidget` (generic chrome, shipped in v0.8.15), and a
+  grep for `editorActionList` across all 4 theme JSON files found zero
+  matches, confirming a real, previously untouched gap.
+
 ### v0.8.19
 - Added `list.highlightForeground` and `list.focusHighlightForeground` to
   all 4 color theme variants — the fuzzy-match highlight color for list/tree

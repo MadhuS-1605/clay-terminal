@@ -121,6 +121,28 @@ automation is needed.
 
 ## Shipped
 
+### v0.8.21
+- Added `inputValidation.errorBackground`, `.errorBorder`, `.warningBackground`,
+  `.warningBorder`, `.infoBackground`, and `.infoBorder` to all 4 color theme
+  variants — the background/border VS Code shows under an input box when it
+  flags a problem (an invalid rename or file name, an invalid regex in
+  Find/Replace, a bad Quick Input value) had no theme color at all, falling
+  back to VS Code's generic blue/amber/red. Reused each theme's existing
+  `editorError.foreground`/`editorWarning.foreground`/`editorInfo.foreground`
+  hex for the solid border (same reuse pattern as
+  `editorMarkerNavigationError/Warning/Info.background`) and the same hex
+  plus a `33` alpha for the translucent background (same convention as
+  `editorInlayHint.background`/`editorBracketPairGuide.background1-6`) — no
+  new hex values introduced. The two high-contrast variants also set
+  `inputValidation.*Foreground` explicitly to the theme's own top-level
+  `foreground`, mirroring VS Code's own HC default. Grounded find for this
+  cycle: the active roadmap sections were all either tagged (needs
+  go-ahead) or required a human (the icon-theme screenshot), so VS Code's
+  actual source (`inputColors.ts`) was fetched to check the full
+  `inputValidation.*` color-key set and its defaults — a grep for
+  `inputValidation` across all 4 theme JSON files found zero matches,
+  confirming a real, previously untouched gap.
+
 ### v0.8.20
 - Added `editorActionList.background`, `.foreground`, `.focusBackground`, and
   `.focusForeground` to all 4 color theme variants — the Quick Fix/Code

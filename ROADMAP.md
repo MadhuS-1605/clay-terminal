@@ -1,6 +1,6 @@
 # Roadmap
 
-Current state (v0.8.18): 4 color theme variants (dark, light, hc-black,
+Current state (v0.8.22): 4 color theme variants (dark, light, hc-black,
 hc-light) with semantic highlighting, bracket-pair colors, bracket-pair
 guide (vertical connector) colors, a themed generic editor widget chrome
 (Find/Replace, Rename Symbol, Parameter Hints), test explorer,
@@ -40,9 +40,13 @@ a themed indent-guide color for the file Explorer and other tree views, a
 themed CodeLens text color, and a themed title-bar Command Center (the
 search/breadcrumb box shown in the title bar by default), a themed
 sticky scroll bar (the pinned function/class scope lines at the top of the
-editor, enabled by default), and themed keybinding chips (the key-cap labels
+editor, enabled by default), themed keybinding chips (the key-cap labels
 shown in the Keyboard Shortcuts editor, the Command Palette, and hover
-tooltips).
+tooltips), themed input-validation colors (the error/warning/info
+background and border VS Code shows under an input box when it flags a
+problem), and a themed Settings editor (header text, modified-setting
+indicator, dropdown/checkbox/text-input/number-input chrome, and the
+focused/hovered row highlight).
 
 This file is read and updated by the automated release process (see
 `.github/workflows` and the `clay-terminal-auto-release` cloud routine).
@@ -120,6 +124,40 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.22
+- Added `settings.headerForeground`, `.modifiedItemIndicator`, `.headerBorder`,
+  `.sashBorder`, `.dropdownBackground`, `.dropdownForeground`, `.dropdownBorder`,
+  `.dropdownListBorder`, `.checkboxBackground`, `.checkboxForeground`,
+  `.checkboxBorder`, `.textInputBackground`, `.textInputForeground`,
+  `.textInputBorder`, `.numberInputBackground`, `.numberInputForeground`,
+  `.numberInputBorder`, and `.focusedRowBorder` to all 4 color theme variants
+  (plus `.focusedRowBackground` and `.rowHoverBackground` in the dark/light
+  variants, matching VS Code's own precedent of leaving those two `null` in
+  HC themes) — the Settings editor (opened via the gear icon, `Ctrl+,`, or
+  searching any setting) had no theme color at all for its header, dropdowns,
+  checkboxes, text/number inputs, modified-setting indicator, or row
+  highlighting, a surface opened on essentially every VS Code setup pass.
+  Reused each theme's existing `dropdown.background`/`.border` for the
+  dropdown chrome, existing `input.background`/`.foreground`/`.border` for
+  checkbox/text-input/number-input chrome (VS Code's own default fallback
+  chain for `settings.checkbox*` already resolves this way), existing
+  top-level `foreground` for header text, existing `button.background`
+  (coral) for the modified-setting indicator, existing `panel.border` for
+  the header/sash borders, existing `editorWidget.border` for the dropdown
+  list border, existing `focusBorder` for the focused-row border, and
+  existing `list.activeSelectionBackground`/`.hoverBackground` for the
+  focused/hovered row fill — no new hex values introduced. Grounded find for
+  this cycle: the active roadmap sections were all either tagged (needs
+  go-ahead) or required a human (the icon-theme screenshot), so VS Code's
+  actual source (`settingsEditorColorRegistry.ts`) was fetched to check the
+  full `settings.*` color-key set and its default fallbacks, same approach
+  as the v0.8.9/v0.8.16/v0.8.19 cycles — a grep for `"settings\.` across all
+  4 theme JSON files found zero matches, confirming a real, previously
+  untouched gap on a surface used every time a setting is changed.
+  `settings.settingsHeaderHoverForeground` was left unset, matching the
+  precedent of skipping optional translucent-derivative sub-properties
+  (e.g. `editorGhostText.border` in v0.8.5).
 
 ### v0.8.21
 - Added `inputValidation.errorBackground`, `.errorBorder`, `.warningBackground`,

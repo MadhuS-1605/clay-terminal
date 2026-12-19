@@ -1,6 +1,6 @@
 # Roadmap
 
-Current state (v0.8.22): 4 color theme variants (dark, light, hc-black,
+Current state (v0.8.23): 4 color theme variants (dark, light, hc-black,
 hc-light) with semantic highlighting, bracket-pair colors, bracket-pair
 guide (vertical connector) colors, a themed generic editor widget chrome
 (Find/Replace, Rename Symbol, Parameter Hints), test explorer,
@@ -44,9 +44,10 @@ editor, enabled by default), themed keybinding chips (the key-cap labels
 shown in the Keyboard Shortcuts editor, the Command Palette, and hover
 tooltips), themed input-validation colors (the error/warning/info
 background and border VS Code shows under an input box when it flags a
-problem), and a themed Settings editor (header text, modified-setting
+problem), a themed Settings editor (header text, modified-setting
 indicator, dropdown/checkbox/text-input/number-input chrome, and the
-focused/hovered row highlight).
+focused/hovered row highlight), and themed diff-editor move-detection
+borders and unchanged-region shadow.
 
 This file is read and updated by the automated release process (see
 `.github/workflows` and the `clay-terminal-auto-release` cloud routine).
@@ -124,6 +125,34 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.23
+- Added `diffEditor.move.border`, `diffEditor.moveActive.border`, and
+  `diffEditor.unchangedRegionShadow` to all 4 color theme variants — the
+  diff editor's move-detection feature (the border VS Code draws around
+  text it detects as moved rather than just inserted/deleted) and the
+  shadow cast around collapsed "N unchanged lines" region widgets (shown
+  when viewing a diff with large unchanged spans) had no theme color at
+  all, falling back to VS Code's generic gray/orange/black defaults on a
+  surface used every time a git diff or PR review is opened. Reused each
+  theme's existing `descriptionForeground` hex for the resting move border
+  (a muted neutral, matching VS Code's own default being a plain gray
+  distinct from the insert/delete accents), existing `editorWarning.
+  foreground` (amber) for the active/hovered move border (matching VS
+  Code's own default being an orange highlight, already an accent
+  distinct from the green/red insert/delete colors), and existing
+  `widget.shadow` for the unchanged-region shadow — the same shadow reuse
+  pattern already used for `editorStickyScroll.shadow` in v0.8.17 — no new
+  hex values introduced. Grounded find for this cycle: the active roadmap
+  sections were all either tagged (needs go-ahead) or required a human
+  (the icon-theme screenshot), so VS Code's actual source
+  (`registrations.contribution.ts` in the diff editor widget) was fetched
+  to check for diff-editor color ids beyond the already-themed
+  insert/delete/border/diagonalFill set — a grep for `diffEditor.move`/
+  `unchangedRegionShadow` across all 4 theme JSON files found zero
+  matches, confirming a real, previously untouched gap. Also backfilled
+  the README's feature-summary sentence with the `settings.*` (v0.8.22)
+  mention it had been missing since that release shipped.
 
 ### v0.8.22
 - Added `settings.headerForeground`, `.modifiedItemIndicator`, `.headerBorder`,

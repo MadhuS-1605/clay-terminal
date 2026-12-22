@@ -47,7 +47,9 @@ background and border VS Code shows under an input box when it flags a
 problem), a themed Settings editor (header text, modified-setting
 indicator, dropdown/checkbox/text-input/number-input chrome, and the
 focused/hovered row highlight), and themed diff-editor move-detection
-borders and unchanged-region shadow.
+borders and unchanged-region shadow, and a themed hover/click highlight for
+status bar items (the branch indicator, language mode picker, line:column
+position, and notification bell).
 
 This file is read and updated by the automated release process (see
 `.github/workflows` and the `clay-terminal-auto-release` cloud routine).
@@ -125,6 +127,31 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.24
+- Added `statusBarItem.hoverBackground` and `statusBarItem.activeBackground`
+  to all 4 color theme variants — the status bar's clickable items (branch
+  indicator, language mode picker, line:column position, notification bell,
+  and similar) had no theme color for their own hover/click highlight,
+  falling back to VS Code's generic literal white/black semi-transparent
+  overlays, with no relation to this theme's palette, on a surface touched
+  on essentially every working day. Reused each theme's existing
+  `list.hoverBackground` hex for the hover state and existing
+  `list.activeSelectionBackground` hex for the active/click state — the
+  same hover/active-row reuse pattern already used for
+  `editorActionList.focusBackground` in v0.8.20 and the Settings editor's
+  focused/hovered row in v0.8.22 — no new hex values introduced. Grounded
+  find for this cycle: the active roadmap sections were all either tagged
+  (needs go-ahead) or required a human (the icon-theme screenshot), so VS
+  Code's actual source (`theme.ts`'s `STATUS_BAR_ITEM_HOVER_BACKGROUND`/
+  `STATUS_BAR_ITEM_ACTIVE_BACKGROUND` registrations) was fetched to check
+  the full `statusBar*`/`statusBarItem.*` color-key set and its defaults —
+  a grep for `statusBarItem.hoverBackground`/`.activeBackground` across all
+  4 theme JSON files found zero matches, confirming a real, previously
+  untouched gap. Notably, VS Code's own built-in default for
+  `statusBarItem.hoverBackground` in `hcDark` is a *solid* `Color.black`,
+  which would render invisible against this theme's black HC status bar
+  background — a genuine accessibility gap this fix also closes.
 
 ### v0.8.23
 - Added `diffEditor.move.border`, `diffEditor.moveActive.border`, and

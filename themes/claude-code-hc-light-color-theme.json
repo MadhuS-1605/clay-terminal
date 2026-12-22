@@ -323,7 +323,9 @@
     "statusBarItem.warningBackground": "#8a5a00",
     "statusBarItem.warningForeground": "#ffffff",
     "statusBarItem.remoteBackground": "#a94f31",
-    "statusBarItem.remoteForeground": "#ffffff"
+    "statusBarItem.remoteForeground": "#ffffff",
+    "statusBarItem.hoverBackground": "#d9775722",
+    "statusBarItem.activeBackground": "#d9775733"
   },
   "tokenColors": [
     {

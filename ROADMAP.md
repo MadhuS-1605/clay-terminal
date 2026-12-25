@@ -1,6 +1,6 @@
 # Roadmap
 
-Current state (v0.8.23): 4 color theme variants (dark, light, hc-black,
+Current state (v0.8.25): 4 color theme variants (dark, light, hc-black,
 hc-light) with semantic highlighting, bracket-pair colors, bracket-pair
 guide (vertical connector) colors, a themed generic editor widget chrome
 (Find/Replace, Rename Symbol, Parameter Hints), test explorer,
@@ -127,6 +127,27 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.25
+- Added `tab.hoverBackground`, `.hoverForeground`, `.hoverBorder`,
+  `.unfocusedHoverBackground`, `.unfocusedHoverForeground`, and
+  `.unfocusedHoverBorder` to all 4 color theme variants — hovering any
+  editor tab had no theme color at all for its background, text, or
+  highlight border, falling back to VS Code's generic defaults (no visible
+  hover feedback at all for the focused-group trio) on a surface hovered
+  essentially every time a tab is clicked, dragged, or closed. Reused each
+  theme's existing `list.hoverBackground` hex for the fill, existing
+  `tab.activeForeground` for the text, and existing `focusBorder` for the
+  highlight border — the unfocused-group counterparts reuse the identical
+  values, consistent with how `tab.activeBackground` is already shared
+  across focus states in this theme — no new hex values introduced.
+  Grounded find for this cycle: the active roadmap sections were all either
+  tagged (needs go-ahead) or required a human (the icon-theme screenshot),
+  so VS Code's actual source (`theme.ts`'s `TAB_HOVER_BACKGROUND`/
+  `TAB_HOVER_FOREGROUND`/`TAB_HOVER_BORDER` registrations) was fetched to
+  check the full `tab.*` color-key set and its defaults — a grep for
+  `tab.hover`/`tab.unfocusedHover` across all 4 theme JSON files found zero
+  matches, confirming a real, previously untouched gap.
 
 ### v0.8.24
 - Added `statusBarItem.hoverBackground` and `statusBarItem.activeBackground`

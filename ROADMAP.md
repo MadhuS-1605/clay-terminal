@@ -1,6 +1,6 @@
 # Roadmap
 
-Current state (v0.8.25): 4 color theme variants (dark, light, hc-black,
+Current state (v0.8.26): 4 color theme variants (dark, light, hc-black,
 hc-light) with semantic highlighting, bracket-pair colors, bracket-pair
 guide (vertical connector) colors, a themed generic editor widget chrome
 (Find/Replace, Rename Symbol, Parameter Hints), test explorer,
@@ -49,7 +49,9 @@ indicator, dropdown/checkbox/text-input/number-input chrome, and the
 focused/hovered row highlight), and themed diff-editor move-detection
 borders and unchanged-region shadow, and a themed hover/click highlight for
 status bar items (the branch indicator, language mode picker, line:column
-position, and notification bell).
+position, and notification bell), and a themed step-title color
+(`walkthrough.stepTitle.foreground`) for the extension's own "Get Started"
+walkthrough.
 
 This file is read and updated by the automated release process (see
 `.github/workflows` and the `clay-terminal-auto-release` cloud routine).
@@ -127,6 +129,24 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.26
+- Added `walkthrough.stepTitle.foreground` to all 4 color theme variants —
+  the step-title text in this extension's own "Get Started with Clay
+  Terminal" walkthrough (`contributes.walkthroughs`, shipped in v0.7.0) had
+  no theme color at all, falling back to VS Code's generic default on a
+  surface this extension itself ships and that every new install sees
+  first. Reused each theme's existing top-level `foreground` hex — the same
+  full-brightness reuse pattern already used for `sideBarTitle.foreground`,
+  `settings.headerForeground`, and `titleBar.activeForeground` — no new hex
+  values introduced. Grounded find for this cycle: the active roadmap
+  sections were all either tagged (needs go-ahead) or required a human (the
+  icon-theme screenshot), so VS Code's actual source
+  (`gettingStartedColors.ts`) was fetched to check the full getting-started/
+  walkthrough color-key set — a grep for `walkthrough` across all 4 theme
+  JSON files found zero matches, confirming a real, previously untouched
+  gap directly tied to this extension's own walkthrough feature (shipped in
+  v0.7.0), rather than generic filler.
 
 ### v0.8.25
 - Added `tab.hoverBackground`, `.hoverForeground`, `.hoverBorder`,

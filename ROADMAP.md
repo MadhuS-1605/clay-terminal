@@ -1,6 +1,6 @@
 # Roadmap
 
-Current state (v0.8.26): 4 color theme variants (dark, light, hc-black,
+Current state (v0.8.27): 4 color theme variants (dark, light, hc-black,
 hc-light) with semantic highlighting, bracket-pair colors, bracket-pair
 guide (vertical connector) colors, a themed generic editor widget chrome
 (Find/Replace, Rename Symbol, Parameter Hints), test explorer,
@@ -51,7 +51,8 @@ borders and unchanged-region shadow, and a themed hover/click highlight for
 status bar items (the branch indicator, language mode picker, line:column
 position, and notification bell), and a themed step-title color
 (`walkthrough.stepTitle.foreground`) for the extension's own "Get Started"
-walkthrough.
+walkthrough, and themed code-folding colors (the gutter's fold/unfold
+chevron, the collapsed-range highlight, and the "N lines" placeholder text).
 
 This file is read and updated by the automated release process (see
 `.github/workflows` and the `clay-terminal-auto-release` cloud routine).
@@ -129,6 +130,33 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.27
+- Added `editorGutter.foldingControlForeground`, `editor.foldBackground`, and
+  `editor.foldPlaceholderForeground` to all 4 color theme variants — code
+  folding (collapsing a function, class, or region via the gutter's
+  fold/unfold chevron, `Ctrl+Shift+[`, or clicking a collapsed range) had no
+  theme color at all for the gutter's fold control icon or the collapsed-
+  range placeholder text, falling back to VS Code's generic defaults
+  (`iconForeground` for the chevron, a flat `#808080` for the "N lines"
+  placeholder text) on a surface used on essentially every working day.
+  Reused each theme's existing `editorLineNumber.foreground` hex for the
+  fold-control chevron (the same muted gutter-column color already sitting
+  right next to it), existing `descriptionForeground` hex for the
+  collapsed-range placeholder text (the same muted-text reuse pattern
+  already used for `editorCodeLens.foreground` and `editorGhostText.
+  foreground`), and existing `editor.selectionBackground` hex for the
+  collapsed-range highlight — no new hex values introduced.
+  `editor.foldBackground` was left unset in both high-contrast variants,
+  matching VS Code's own built-in HC themes, which leave it `null` there
+  too. Grounded find for this cycle: the active roadmap sections were all
+  either tagged (needs go-ahead) or required a human (the icon-theme
+  screenshot), so VS Code's actual source (`editorColorRegistry.ts` for
+  `editorGutter.foldingControlForeground`, `foldingDecorations.ts` for
+  `editor.foldBackground`/`.foldPlaceholderForeground`) was fetched to
+  check the full folding-related color-key set — a grep for `editor.fold`
+  and `editorGutter.folding` across all 4 theme JSON files found zero
+  matches, confirming a real, previously untouched gap.
 
 ### v0.8.26
 - Added `walkthrough.stepTitle.foreground` to all 4 color theme variants —

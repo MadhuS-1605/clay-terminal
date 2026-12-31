@@ -43,6 +43,8 @@
     "editorGutter.deletedBackground": "#ec7e7e",
     "editorGutter.errorBackground": "#ec7e7e",
     "editorGutter.warningBackground": "#fab219",
+    "editorGutter.foldingControlForeground": "#c3c2b7",
+    "editor.foldPlaceholderForeground": "#e4e3dd",
     "editorMarkerNavigation.background": "#000000",
     "editorMarkerNavigationError.background": "#ec7e7e",
     "editorMarkerNavigationWarning.background": "#fab219",

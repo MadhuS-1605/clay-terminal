@@ -1,6 +1,6 @@
 # Roadmap
 
-Current state (v0.8.27): 4 color theme variants (dark, light, hc-black,
+Current state (v0.8.28): 4 color theme variants (dark, light, hc-black,
 hc-light) with semantic highlighting, bracket-pair colors, bracket-pair
 guide (vertical connector) colors, a themed generic editor widget chrome
 (Find/Replace, Rename Symbol, Parameter Hints), test explorer,
@@ -51,8 +51,10 @@ borders and unchanged-region shadow, and a themed hover/click highlight for
 status bar items (the branch indicator, language mode picker, line:column
 position, and notification bell), and a themed step-title color
 (`walkthrough.stepTitle.foreground`) for the extension's own "Get Started"
-walkthrough, and themed code-folding colors (the gutter's fold/unfold
-chevron, the collapsed-range highlight, and the "N lines" placeholder text).
+walkthrough, themed code-folding colors (the gutter's fold/unfold
+chevron, the collapsed-range highlight, and the "N lines" placeholder text),
+and themed shell-integration command decorations (the success/error/running
+marks in the integrated terminal's gutter next to each executed command).
 
 This file is read and updated by the automated release process (see
 `.github/workflows` and the `clay-terminal-auto-release` cloud routine).
@@ -130,6 +132,28 @@ true` in `.github/workflows/release.yml`), so no separate changelog
 automation is needed.
 
 ## Shipped
+
+### v0.8.28
+- Added `terminalCommandDecoration.defaultBackground`, `.successBackground`,
+  and `.errorBackground` to all 4 color theme variants — the integrated
+  terminal's shell-integration command decorations (the marks VS Code draws
+  in the terminal's left gutter next to each executed command, colored by
+  running/success/error exit state) had no theme color at all, falling back
+  to VS Code's generic defaults on this extension's own namesake surface.
+  Reused each theme's existing `descriptionForeground` hex for the default/
+  running mark, existing `editorGutter.addedBackground`/`terminal.ansiGreen`
+  hex for the success mark, and existing `editorGutter.errorBackground`/
+  `terminal.ansiRed` hex for the error mark — the same green/red reuse
+  pattern already used for `testing.iconPassed`/`.iconFailed` — no new hex
+  values introduced. Grounded find for this cycle: the active roadmap
+  sections were all either tagged (needs go-ahead) or required a human (the
+  icon-theme screenshot), so the theme JSON was checked against VS Code's
+  full color-theme key set again, same as the v0.7.12-v0.8.27 cycles — a
+  grep for `terminalCommandDecoration` across all 4 theme JSON files found
+  zero matches, confirming a real, previously untouched gap on the
+  integrated terminal panel (already themed for border/selection in
+  v0.8.3), visible every time a command runs with shell integration
+  enabled (VS Code's default).
 
 ### v0.8.27
 - Added `editorGutter.foldingControlForeground`, `editor.foldBackground`, and
